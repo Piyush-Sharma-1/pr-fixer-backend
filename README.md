@@ -1,5 +1,3 @@
-```markdown
-
 \# PR Fixer Backend
 
 
@@ -34,19 +32,15 @@ Built with \*\*LangGraph\*\* (agent orchestration), \*\*FastAPI\*\* (API + WebSo
 
 
 
-```bash
+&#x20;   git clone https://github.com/Piyush-Sharma-1/pr-fixer-backend.git
 
-git clone https://github.com/Piyush-Sharma-1/pr-fixer-backend.git
+&#x20;   cd pr-fixer-backend
 
-cd pr-fixer-backend
+&#x20;   python -m venv venv
 
-python -m venv venv
+&#x20;   venv\\Scripts\\activate
 
-venv\\Scripts\\activate      # Windows
-
-pip install -r requirements.txt
-
-```
+&#x20;   pip install -r requirements.txt
 
 
 
@@ -54,17 +48,13 @@ Create a `.env` file in the project root:
 
 
 
-```
+&#x20;   GROQ\_API\_KEY=your\_groq\_key
 
-GROQ\_API\_KEY=your\_groq\_key
+&#x20;   GITHUB\_TOKEN=your\_github\_personal\_access\_token
 
-GITHUB\_TOKEN=your\_github\_personal\_access\_token
+&#x20;   GITHUB\_CLIENT\_ID=your\_oauth\_app\_client\_id
 
-GITHUB\_CLIENT\_ID=your\_oauth\_app\_client\_id
-
-GITHUB\_CLIENT\_SECRET=your\_oauth\_app\_client\_secret
-
-```
+&#x20;   GITHUB\_CLIENT\_SECRET=your\_oauth\_app\_client\_secret
 
 
 
@@ -80,11 +70,7 @@ Run it:
 
 
 
-```bash
-
-uvicorn backend:app
-
-```
+&#x20;   uvicorn backend:app
 
 
 
@@ -102,11 +88,11 @@ With the server running, open `http://127.0.0.1:8000/docs` — this gives you an
 
 3\. Paste a public PR URL, e.g.:
 
-```json
 
-{ "pr\_url": "https://github.com/Piyush-Sharma-1/test-repo-ai-agent/pull/1" }
 
-```
+&#x20;      { "pr\_url": "https://github.com/Piyush-Sharma-1/test-repo-ai-agent/pull/1" }
+
+
 
 4\. Click \*\*Execute\*\*
 
@@ -124,21 +110,15 @@ For live streaming progress (watch each step happen in real time) instead of wai
 
 
 
-```
+&#x20;   agents/          Reviewer, Fixer, and Summarizer — each wraps one LLM-driven step
 
-agents/          Reviewer, Fixer, and Summarizer — each wraps one LLM-driven step
+&#x20;   tools/           GitHub API calls, pylint runner, sandboxed pytest runner
 
-tools/           GitHub API calls, pylint runner, sandboxed pytest runner
+&#x20;   pipeline.py      LangGraph orchestration: wires the agents into a retry loop
 
-pipeline.py      LangGraph orchestration: wires the agents into a retry loop
-
-backend.py       FastAPI app: REST endpoint, WebSocket, GitHub OAuth
-
-```
+&#x20;   backend.py       FastAPI app: REST endpoint, WebSocket, GitHub OAuth
 
 
 
 See FUTURE\_WORK.md for what's planned next.
-
-```
 
